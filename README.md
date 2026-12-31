@@ -36,6 +36,8 @@
 | 資料夾 | 內容 |
 |---|---|
 | `consult/standalone/` | **下載版**：諮詢師下載使用（電腦、手機、平板），安裝與使用見其 README |
+| `consult/core/` | 共用核心：64 卦資料、起卦規則、AI 提示詞、諮詢畫面 |
+| `consult/web/` | 網站版（建置中）：後端 AI 接口與網站入口 |
 | `consult/muse/` | Muse 版畫面與流程原始碼（木子維護）與 92 張圖 |
 | `consult/cards/` | 64 卦插畫卡繪圖提示詞 |
 | `consult/src/`、`consult/操作手冊.md` | 早期原型與資料（彖傳解讀等） |

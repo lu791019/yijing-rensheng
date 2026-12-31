@@ -1,12 +1,7 @@
-// 易理人生・獨立版入口：沿用木子的 Muse 版畫面與流程（consult/muse/client/src），
+// 易理人生・獨立版入口：使用共用核心的畫面與流程（consult/core，源自木子的 Muse 版），
 // 只換掉 AI 來源，並在設定與操作說明加上「搭配你自己的 AI」。
-import { MARKUP, initLegacy } from "../../muse/client/src/legacy.ts";
+import { startApp, esc } from "../../core/app.js";
 import { interpret, loadAI, saveAI, PROVIDERS, detectLocal, LAN_URLS } from "./ai.js";
-import { ASSET_NAMES } from "./asset-names.js";
-import { BAGUA_RING } from "./bagua-ring.js";
-
-const ASSETS = Object.fromEntries(ASSET_NAMES.map((n) => [n, "assets/" + n + ".webp"]));
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /* ---------- 沒有 AI 可用時：說明怎麼接上 AI，並可重新試一次 ---------- */
 function errText(e) {
@@ -43,28 +38,6 @@ window.YJ_MANUAL = function (el, _prompt, retry, err) {
     '<div class="yjm-row"><button class="btn gold sm yjm-retry">重新試一次</button><button class="btn ghost sm yjm-help">怎麼接上 AI？</button></div></div>';
   el.querySelector(".yjm-retry").onclick = () => retry && retry();
   el.querySelector(".yjm-help").onclick = () => { const h = document.getElementById("help"); if (h) { h.classList.add("on"); const t = h.querySelector("#yjInstall"); if (t) t.scrollIntoView(); } };
-};
-
-/* ---------- 報告：本卦＝現在的狀態、互卦＝處事的關鍵、變卦＝行動方案（AI 依個案情況產出） ---------- */
-const RP_TITLE = { st: "本卦・現在的狀態", tr: "互卦・處事的關鍵", ac: "變卦・行動方案" };
-function reportPart(text, part) {
-  if (!text) return "";
-  const title = RP_TITLE[part];
-  const i = text.indexOf("【" + title + "】");
-  if (i < 0) return "";
-  const rest = text.slice(i + title.length + 2);
-  const j = rest.indexOf("【");
-  return rest.slice(0, j < 0 ? undefined : j).trim();
-}
-window.YJ_REPORT_PART = function (text, part) {
-  const body = reportPart(text, part);
-  return "<h4>" + RP_TITLE[part] + "</h4>" +
-    (body ? '<div class="rp-ai">' + body.split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => "<p>" + esc(x) + "</p>").join("") + "</div>"
-          : '<p class="rp-note">這一段還沒整理好，稍後再開一次報告即可補上。</p>');
-};
-window.YJ_REPORT_TEXT = function (text, part) {
-  const body = reportPart(text, part);
-  return body ? RP_TITLE[part] + "：\n" + body + "\n" : "";
 };
 
 /* ---------- 設定：加上 AI 來源 ---------- */
@@ -133,84 +106,15 @@ function patchHelp() {
     "<li>不用時在右下角圖示按右鍵 →「退出」。退出後網頁上的插畫卡與解讀就無法載入，下次再雙擊「啟動易理人生」即可。Mac 則是關閉終端機視窗。</li></ol>" +
     "<h3>手機、平板</h3><ul><li>同一個 Wi-Fi：電腦雙擊「啟動易理人生-手機平板連線」，電腦會跳出小視窗顯示網址（含 6 位數配對碼，第一個已複製），在手機瀏覽器輸入；之後可在右下角圖示按右鍵 →「手機平板連線網址…」再看一次。</li>" +
     "<li>外出：用 Claude App 開 Claude 連結（免費帳號可），或在「⚙ 設定」填 AI 金鑰。</li></ul>" +
-    "<h3>背景摘要與我的準備</h3><ul><li><b>背景摘要（選填）</b>：寫主述時，下方可以補充身體限制、家庭與接送、工作經歷等，AI 會一起參考，讓建議更貼近個案；不會印在報告上。</li>" +
-    "<li><b>加入我的準備</b>：變卦的「具體行動建議方案」、追問的「第一步」「接下來的準備」，每一項後面都有「＋ 加入我的準備」。加入後依問事分類保存，下次同分類再來會自動出現，追問時 AI 也會參考已準備與未準備。</li></ul>" +
+    "<h3>背景摘要與我的準備</h3><ul><li><b>背景摘要（選填）</b>：寫主述時，下方可以補充身體限制、家庭與接送、工作經歷等，AI 會一起參考，讓建議更貼近個案；不會印在報告上。依個案代號分開保存。</li>" +
+    "<li><b>加入我的準備</b>：變卦的「具體行動建議方案」、追問的「第一步」「接下來的準備」，每一項後面都有「＋ 加入我的準備」。加入後依個案代號與問事分類保存，同一位個案下次同分類再來會自動出現，追問時 AI 也會參考已準備與未準備。</li></ul>" +
     "<h3>移除</h3><ul><li>AI 工具：雙擊「移除AI工具」。易理人生本身沒有安裝任何東西，刪除資料夾即可。</li></ul>";
 }
 
-/* ---------- 背景摘要（選填）：只給 AI 參考，不印在報告上 ---------- */
-const BGK = "yjrs-bg-v1";
-window.YJ_BG = () => { try { return (localStorage.getItem(BGK) || "").trim(); } catch (e) { return ""; } };
-function injectBackground() {
-  const q = document.getElementById("q");
-  if (!q || document.getElementById("yjBg")) return;
-  const box = document.createElement("div");
-  box.className = "yj-bg";
-  box.innerHTML = '<label class="f" for="yjBg">背景摘要（選填）</label>' +
-    '<p class="stagehint" style="margin:0 0 6px">例如：身體限制、家庭與接送、過去工作經歷、已經試過的事。只給 AI 參考，讓建議更貼近個案，不會印在報告上。</p>' +
-    '<textarea class="t" id="yjBg" placeholder="例如：47 歲，車禍後不能久坐久站；做過診所櫃檯、幼兒助教；會手繪，正在學 AI 繪圖"></textarea>';
-  const anchor = q.parentElement.querySelector("details.fold") || q;
-  anchor.insertAdjacentElement("afterend", box);
-  const t = document.getElementById("yjBg");
-  t.value = window.YJ_BG();
-  t.addEventListener("input", () => { try { localStorage.setItem(BGK, t.value); } catch (e) {} });
-}
-
-/* ---------- 加入我的準備：行動方案、第一步、接下來的準備，每一項都可以加入 ---------- */
-const PREP_HEADS = /具體行動建議方案|變卦・行動方案|第一步|接下來的準備/;
-function prepButtons(root) {
-  if (!window.YJ_PREP) return;
-  root.querySelectorAll("h5").forEach((h) => {
-    if (!PREP_HEADS.test(h.textContent)) return;
-    let el = h.nextElementSibling;
-    while (el && el.tagName !== "H5") {
-      if (el.tagName === "P" && !el.querySelector(".yj-prep") && el.textContent.trim().length > 6 && !/^目標[：:]/.test(el.textContent.trim())) {
-        const text = el.textContent.trim().replace(/^[0-9０-９]+[.、．)]\s*/, "").replace(/^(第[一二三四五六七八九十]+步|本週|第\s*\d+[～~\-]?\d*\s*(週|個月))[：:]\s*/, "");
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "yj-prep";
-        const has = () => window.YJ_PREP.list().some((x) => x.t === text);
-        btn.textContent = has() ? "已在我的準備" : "＋ 加入我的準備";
-        btn.disabled = has();
-        btn.onclick = () => {
-          const a = window.YJ_PREP.list();
-          if (!a.some((x) => x.t === text)) { a.push({ t: text, done: false }); window.YJ_PREP.save(a); try { window.YJ_PREP.render(); } catch (e) {} }
-          btn.textContent = "已加入「我的準備・" + window.YJ_PREP.cat() + "」"; btn.disabled = true;
-        };
-        el.appendChild(btn);
-      }
-      el = el.nextElementSibling;
-    }
-  });
-}
-function watchPrep() {
-  const run = () => document.querySelectorAll("#readbox [id^=aio-], #deepThread .ai-msg").forEach(prepButtons);
-  new MutationObserver(() => { clearTimeout(watchPrep.t); watchPrep.t = setTimeout(run, 300); }).observe(document.body, { childList: true, subtree: true });
-}
-
-/* ---------- 封面：太極＋先天八卦環（取代首頁插畫） ---------- */
-function coverBagua() {
-  const vis = document.querySelector("#p-home .vis");
-  if (!vis || vis.querySelector(".yj-cover")) return;
-  const img = vis.querySelector(".hero-art");
-  if (img) img.remove();
-  const wrap = document.createElement("div");
-  wrap.className = "yj-cover";
-  wrap.setAttribute("role", "img");
-  wrap.setAttribute("aria-label", "太極與先天八卦");
-  wrap.innerHTML = '<div class="yj-glow"></div>' + BAGUA_RING;
-  vis.appendChild(wrap);
-  vis.classList.add("yj-has-cover");
-}
-
 /* ---------- 啟動 ---------- */
-const host = document.getElementById("app");
-host.innerHTML = MARKUP.replace(/assets\/([A-Za-z0-9-]+)\.webp/g, (_m, n) => ASSETS[n] || "");
-initLegacy(interpret, ASSETS);
+startApp(interpret);
 injectSettings();
 patchHelp();
-coverBagua();
-injectBackground();
-watchPrep();
 openWarn();
 watchGone();
 function watchGone() {

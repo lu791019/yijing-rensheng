@@ -4,6 +4,9 @@
 //   2. 設定裡填了金鑰 → Claude / ChatGPT / Gemini / 通用格式 直接產生
 //   3. 用「啟動易理人生」打開（本機啟動器）→ 呼叫電腦上已登入的 AI 工具（Gemini CLI / Codex / Claude Code）
 //   4. 都沒有 → 丟出 {code:"no_ai"}，畫面說明怎麼接上 AI（不提供複製貼回）
+import { buildPrompt, OUTPUT_RULES } from "../../core/prompts.js";
+import { cleanOutput } from "../../core/output.js";
+
 const KEY = "yjrs-ai-provider-v1";
 export const PROVIDERS = {
   auto: { label: "自動（建議）：在 Claude 裡用 Claude；用啟動器開啟時用電腦上的 AI 工具" },
@@ -101,18 +104,10 @@ async function viaLocal(tool, prompt) {
   return j.text || "";
 }
 
-// 所有 AI 共用的輸出規則與整理：直接給結果，不要開場白，不用 Markdown 符號
-const RULES = "\n\n【輸出格式規則】直接從第一個【標題】開始寫，不要任何開場白、前言或「以下是……」之類的說明，也不要結尾客套話。標題只用【】，不要使用 **、#、* 等 Markdown 符號。不要複述個案點選的句子，也不要解釋為什麼會打中，直接寫出結果。";
-function clean(t) {
-  let s = String(t || "").replace(/\r/g, "");
-  s = s.replace(/\*\*/g, "").replace(/^#{1,6}\s*/gm, "").replace(/^\s*[-*]\s+(?=【)/gm, "");
-  const i = s.indexOf("【");
-  if (i > 0 && i < 200) s = s.slice(i); // 去掉第一個標題前的開場白
-  return s.trim();
-}
-export async function interpret(prompt) {
-  const r = await interpretRaw(prompt + RULES);
-  return { text: clean(r.text) };
+// kind：哪一段解讀；input：個案狀態（格式見 core/prompts.js）
+export async function interpret(kind, input) {
+  const r = await interpretRaw(buildPrompt(kind, input) + OUTPUT_RULES);
+  return { text: cleanOutput(r.text) };
 }
 async function interpretRaw(prompt) {
   const c = loadAI();
