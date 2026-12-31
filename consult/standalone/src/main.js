@@ -1,6 +1,7 @@
-// 易理人生・獨立版入口：沿用木子的 Muse 版畫面與流程（consult/muse/client/src），
+// 易理人生・獨立版入口：使用共用核心的畫面與流程（consult/core，源自木子的 Muse 版），
 // 只換掉 AI 來源，並在設定與操作說明加上「搭配你自己的 AI」。
-import { MARKUP, initLegacy } from "../../muse/client/src/legacy.ts";
+import { MARKUP } from "../../core/markup.js";
+import { initView } from "../../core/view.js";
 import { interpret, loadAI, saveAI, PROVIDERS, detectLocal, LAN_URLS } from "./ai.js";
 import { createCases } from "./cases.js";
 import { ASSET_NAMES } from "./asset-names.js";
@@ -266,7 +267,7 @@ function coverBagua() {
 /* ---------- 啟動 ---------- */
 const host = document.getElementById("app");
 host.innerHTML = MARKUP.replace(/assets\/([A-Za-z0-9-]+)\.webp/g, (_m, n) => ASSETS[n] || "");
-initLegacy(interpret, ASSETS);
+initView(interpret, ASSETS);
 injectSettings();
 patchHelp();
 coverBagua();

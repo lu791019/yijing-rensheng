@@ -112,7 +112,7 @@
 
 ## 九、給維護者：重新組裝
 
-木子的原始碼在 `consult/muse/client/src`（不修改）。更新後在本資料夾執行：
+畫面、卦象資料、規則與提示詞在 `consult/core/`（見該資料夾的 README），樣式與插畫取自 `consult/muse/client/src`。更新後在本資料夾執行：
 
 ```
 npm install
@@ -123,7 +123,7 @@ npm start       # 啟動本機測試
 
 `dist/` 已一併放在 GitHub，諮詢師下載後不需要組裝。
 
-**分工**：畫面與流程由木子在 Muse 修改並回寫 `consult/muse/`；內容、資料、AI 接口與下載版組裝在 `consult/standalone/`。
+**分工**：Muse 版由木子在 `consult/muse/` 維護；下載版的畫面、內容與提示詞以 `consult/core/` 為準，AI 接口與組裝在 `consult/standalone/`。木子改了 `legacy.ts` 後，打包時會出現提醒，需手動搬進 `consult/core/`。
 字級：木子原稿的字級在組裝時統一放大（內文 18px），字級表在 `build.mjs` 的 `typeScale`，手機的步驟列調整在 `src/type-fix.css`。
 木子更新畫面後，在本資料夾執行 `npm run build` 重新產生 `dist/`（或請 Claude 重新組裝），再同步更新 Claude 連結。
-`build.mjs` 只在打包時對 `legacy.ts` 做多處小補丁（報告「轉動的位置」只列位置、不列點選句子；沒有 AI 時的說明與重試；「諮詢師建議」標題與報告改用設定的諮詢師名稱；變卦與追問不複述、不解釋點選的句子；報告三段改為依個案產出的狀態、處事、行動方案；繼續追問比照天賦的回應方式；背景摘要與加入我的準備；資料依個案分開保存）；若木子改動到這幾處，組裝會直接報錯提醒。
+`build.mjs` 不再對 `legacy.ts` 做字串補丁，原本的修改已直接寫在 `consult/core/`。打包時只統一放大字級。

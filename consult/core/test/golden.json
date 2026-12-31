@@ -1,0 +1,578 @@
+{
+ "100000": {
+  "ben": "8086ce80635d99bc",
+  "benread": "c80045ccb1926c3b",
+  "hu": "0d3bbfb8ef1678d5",
+  "bian": "e7bab148522884f6",
+  "report": "9639376ece3e9884",
+  "deep": "abe3939581de4b3c",
+  "rules": "7e067458139a8565"
+ },
+ "100001": {
+  "ben": "9ea41bd02ef68c92",
+  "benread": "3782670ecbd33241",
+  "hu": "f22546d1971f7457",
+  "bian": "6c0e13b945f311ec",
+  "report": "81eea329ffd82d43",
+  "deep": "dee9a3c405a0b531",
+  "rules": "b4dbb08b9ffd8fd8"
+ },
+ "100010": {
+  "ben": "80ded08b40f104dc",
+  "benread": "9c44742e33df4e48",
+  "hu": "b2c8bc5853285ece",
+  "bian": "83c0c977709ece57",
+  "report": "580f1e103be3cd5e",
+  "deep": "637e67a53e6d5f8c",
+  "rules": "7d8a244117a8e401"
+ },
+ "100011": {
+  "ben": "ecea85605f6c88b7",
+  "benread": "5ac9defd7dd9d7a7",
+  "hu": "e793569fadad1318",
+  "bian": "014fe606a1e5bb7c",
+  "report": "d1b258dd21553a6b",
+  "deep": "c8e103377588bd7f",
+  "rules": "1640738a10dfcedf"
+ },
+ "100100": {
+  "ben": "a1ab1422973aafdc",
+  "benread": "3ef8512544b9f503",
+  "hu": "2077bc54462d0fd7",
+  "bian": "75c5116acfb31577",
+  "report": "93736dde44216a6b",
+  "deep": "a83bd5a9515aaf48",
+  "rules": "dcae98d65ada3b42"
+ },
+ "100101": {
+  "ben": "1bf40779deda9f81",
+  "benread": "ac5e027bf7da6949",
+  "hu": "4b4b0a40d119e96a",
+  "bian": "0241cb5a7a11da51",
+  "report": "8d5fc7d3afee7c63",
+  "deep": "968fb96f2f2ca968",
+  "rules": "11495f982fb2f653"
+ },
+ "100110": {
+  "ben": "22eb5c62f4b003df",
+  "benread": "8ab7419c5145dc25",
+  "hu": "d1b9ba2975b5d86b",
+  "bian": "409a2beed3bbdcb4",
+  "report": "4b1644703028fe24",
+  "deep": "aa2acdae0ca214c8",
+  "rules": "193dd4213d8c0d61"
+ },
+ "100111": {
+  "ben": "e8071a3348ed550a",
+  "benread": "5e6a586497c6026a",
+  "hu": "1327ad65a2106b4c",
+  "bian": "5f104e59fd15da64",
+  "report": "d1fb12fac4429d94",
+  "deep": "7e5268ca7c2a93df",
+  "rules": "8eafa0acb0bd707a"
+ },
+ "101000": {
+  "ben": "6327a4605ef4d990",
+  "benread": "e83ba3e8b6a06902",
+  "hu": "9b4463bab9fa3ba7",
+  "bian": "2b5433a7972f2431",
+  "report": "8d40eea33713e96d",
+  "deep": "9d4b6dbb785120a5",
+  "rules": "58d5c5daf0411005"
+ },
+ "101001": {
+  "ben": "2cb1aa404f40077e",
+  "benread": "4985b33ca29a2c1d",
+  "hu": "3c8d981f0f23fd97",
+  "bian": "48a398f7be5806cb",
+  "report": "c14444a6f0a7dba7",
+  "deep": "c36da10ef96b0ccb",
+  "rules": "0f949e9678a15d17"
+ },
+ "101010": {
+  "ben": "ca687ae2006fe22f",
+  "benread": "4f10830a54ebe589",
+  "hu": "e2072064b35196cc",
+  "bian": "f0651b69a8416935",
+  "report": "bf2aa5953845efde",
+  "deep": "11257e7b76a13013",
+  "rules": "b9d126f6226539ef"
+ },
+ "101011": {
+  "ben": "b91b442b886b2756",
+  "benread": "18e575052a20b079",
+  "hu": "a99bce0647c9c128",
+  "bian": "c5a97d98fe4d44d4",
+  "report": "c494460127ffb8b5",
+  "deep": "79e85ead4b4babea",
+  "rules": "28e92f6d6bcbb396"
+ },
+ "101100": {
+  "ben": "d0c75e1b6ae22a5f",
+  "benread": "fe4fd808b6177a9e",
+  "hu": "16696a37194f60e9",
+  "bian": "f7e515434f5983f3",
+  "report": "3a2d2afeb64d8db6",
+  "deep": "7bbaef6667e823d6",
+  "rules": "40b14212a0c84872"
+ },
+ "101101": {
+  "ben": "86a1153687119a66",
+  "benread": "8fa84e299bb82b42",
+  "hu": "7c846711ce2daa84",
+  "bian": "19e957f814bc5396",
+  "report": "0c6fc71f7fce1712",
+  "deep": "99d99dbad546ee3f",
+  "rules": "67bbf34e66177d4b"
+ },
+ "101110": {
+  "ben": "277426b99957535d",
+  "benread": "373f0ff787c1a9b8",
+  "hu": "7fd5be3cdcb8ab75",
+  "bian": "3be3210719993ef3",
+  "report": "57780c7cfd0369b2",
+  "deep": "e41dd9e4211d6ab8",
+  "rules": "7a5c72cd18b8d969"
+ },
+ "101111": {
+  "ben": "caa9582f5532aee1",
+  "benread": "6fe940a7a3440dcf",
+  "hu": "bd22a352a4c11a3b",
+  "bian": "e892b867618feae5",
+  "report": "bf4b69f19854a13a",
+  "deep": "b3915720ceb55cf2",
+  "rules": "ec85489e594fea76"
+ },
+ "110000": {
+  "ben": "bb1cf789623cc2cc",
+  "benread": "65132dfd4ff6bc15",
+  "hu": "4d5f701659a6ac2d",
+  "bian": "ccfef7ab81f308a0",
+  "report": "752131c7630ddf54",
+  "deep": "0104449b3c9690c5",
+  "rules": "24c04eaec46f2ae1"
+ },
+ "110001": {
+  "ben": "cef679b0f3515a02",
+  "benread": "5a9c0c2a52d46027",
+  "hu": "66c58fd85e8430e7",
+  "bian": "bbae3ea3ff934229",
+  "report": "9dd0a0edf350be16",
+  "deep": "c1740ce81f9bf497",
+  "rules": "b2b37aecac446620"
+ },
+ "110010": {
+  "ben": "39b894fbd6c83cc3",
+  "benread": "0e049ab02ea70e21",
+  "hu": "fbffdc18a12ffedf",
+  "bian": "45c629ddb23a6811",
+  "report": "4b9d9b2e2fcc773c",
+  "deep": "bbf0f1830f0b9082",
+  "rules": "e8fc492db3362d3f"
+ },
+ "110011": {
+  "ben": "19f7b9209ccbf7d9",
+  "benread": "60537c3ebeba4de8",
+  "hu": "da87fdd58d000817",
+  "bian": "fc0691426eda9e23",
+  "report": "4aa0f96db26551d9",
+  "deep": "d55391d8c5bdcd1b",
+  "rules": "e721e94d58a39f26"
+ },
+ "110100": {
+  "ben": "9371cf6339a3e951",
+  "benread": "c1539af80d8e2203",
+  "hu": "dbec0b2f7302c1e8",
+  "bian": "a855f6cdc7a3238d",
+  "report": "647267ef548e3894",
+  "deep": "9e33796cac7ec3c8",
+  "rules": "e7a8147195c0605d"
+ },
+ "110101": {
+  "ben": "ed2ce636fca58c51",
+  "benread": "9ad2c8ad41da538a",
+  "hu": "41ef9a3230255a83",
+  "bian": "28722128c7787c1b",
+  "report": "54d23ec0addc1085",
+  "deep": "ec106142c7358a69",
+  "rules": "6c8a96020cf69033"
+ },
+ "110110": {
+  "ben": "26d2eb6e05265e52",
+  "benread": "094b79ebedf18f31",
+  "hu": "2357e6db8d3cccf3",
+  "bian": "90a9609ff2961dd8",
+  "report": "39a822558e3ad9b0",
+  "deep": "f08c47f262770151",
+  "rules": "9cfd7c8344919d3b"
+ },
+ "110111": {
+  "ben": "c00802a620a4abd2",
+  "benread": "e6fad229ff70022a",
+  "hu": "191d31f05b333038",
+  "bian": "9b36eb1bb7f5bb93",
+  "report": "5677a08b4523f3ef",
+  "deep": "db4ea75003a70ddf",
+  "rules": "7236ba717b390b4d"
+ },
+ "111000": {
+  "ben": "5132949aa4fcc29c",
+  "benread": "96535e2d41998de6",
+  "hu": "e88a57ff1288b517",
+  "bian": "baacdad9dcf9efcc",
+  "report": "db2d2551fe1e5bb0",
+  "deep": "881f401ff840ed5c",
+  "rules": "261a4082bbca0cad"
+ },
+ "111001": {
+  "ben": "adac5f976d041084",
+  "benread": "96c103fc16550cfa",
+  "hu": "122d2695134ca69c",
+  "bian": "515b1e75ae02c45a",
+  "report": "507bd370aebd94ce",
+  "deep": "1ef7c9562e50f396",
+  "rules": "26edb7e28cad3dbb"
+ },
+ "111010": {
+  "ben": "e2c79399fe5cf5b6",
+  "benread": "84a03f183ddb79a0",
+  "hu": "d7e187b12fda2b5e",
+  "bian": "1be8c1f6c2f91c18",
+  "report": "26ae16f245058c8d",
+  "deep": "8331ee1bdea2218d",
+  "rules": "f048bd01dd0e3ed4"
+ },
+ "111011": {
+  "ben": "f3ec2e8980c65706",
+  "benread": "d648f0f931634038",
+  "hu": "32145987f56cad48",
+  "bian": "02b701c8408c85c2",
+  "report": "88df0a0b16f384fd",
+  "deep": "8b8eb0c0ccdc7876",
+  "rules": "9e58780a891b1a62"
+ },
+ "111100": {
+  "ben": "c63c0fac1a2ae14e",
+  "benread": "cbbdba5742ae0117",
+  "hu": "1d23d4c8570cdfb6",
+  "bian": "ef4eaf537c64e4a9",
+  "report": "fe589375b0b10f3f",
+  "deep": "1e653e5b3957e0bb",
+  "rules": "9fc21c59d94906ac"
+ },
+ "111101": {
+  "ben": "478ff533d119f3c0",
+  "benread": "34d0e4906cf58e7f",
+  "hu": "1087ac7d5db0e03f",
+  "bian": "199840234c485869",
+  "report": "0bdc20140eb7a6f8",
+  "deep": "fb6884998870cdaf",
+  "rules": "6d8903d6aa35df07"
+ },
+ "111110": {
+  "ben": "fd45947e9ad6668b",
+  "benread": "eb1f5a814e5ebc4a",
+  "hu": "916abc50e416bcae",
+  "bian": "5f18d356a0f8cb3c",
+  "report": "9398331a2ab7b7ea",
+  "deep": "c0666891e1ab104b",
+  "rules": "84ea1e4e14728e91"
+ },
+ "111111": {
+  "ben": "d15a524242d2764d",
+  "benread": "87d8ab2fd5585c69",
+  "hu": "325d4a2ec2138645",
+  "bian": "15c41d72e0d7392a",
+  "report": "4a1d8453e3c40547",
+  "deep": "82ed1dba0ab64385",
+  "rules": "4896221d03cc01ba"
+ },
+ "000000": {
+  "ben": "077fd0a748522708",
+  "benread": "ea4b388935e3f4af",
+  "hu": "0e42f8a8e7479839",
+  "bian": "aa671568af86cdab",
+  "report": "db7b0bc1ee3653db",
+  "deep": "69e36a539e52f482",
+  "rules": "2959f7d542d30ce2"
+ },
+ "000001": {
+  "ben": "6317814416657b27",
+  "benread": "6fb627dd86344bcd",
+  "hu": "a8703a41f8ad5ad1",
+  "bian": "b6c3f05c3377f41a",
+  "report": "1dc1ff78567eabd1",
+  "deep": "df0e8bfd87330566",
+  "rules": "67c7888cf794fa91"
+ },
+ "000010": {
+  "ben": "8d62415235ba4c11",
+  "benread": "ec05c39de7011073",
+  "hu": "3f92ac13b6fc807b",
+  "bian": "d1a34ef87f669c50",
+  "report": "174bd9db91f58a83",
+  "deep": "a63bf9dc12ba8964",
+  "rules": "525b7010a917bf78"
+ },
+ "000011": {
+  "ben": "7cf6b4493147b02e",
+  "benread": "b7f364b648bf03e2",
+  "hu": "eee93b987d996009",
+  "bian": "33e05e71769ef16e",
+  "report": "1565283585d2414f",
+  "deep": "fdc111dc6c5afa89",
+  "rules": "edacc0691c279446"
+ },
+ "000100": {
+  "ben": "7f4091c680cda09b",
+  "benread": "3d552f05f42104e3",
+  "hu": "d2db76bafee18e0e",
+  "bian": "f83d7c2d2e46596f",
+  "report": "d77b08863af69dff",
+  "deep": "624aadcb74a3675b",
+  "rules": "7a960e45008b905e"
+ },
+ "000101": {
+  "ben": "c7c59e350a20b362",
+  "benread": "203834dcd67d5345",
+  "hu": "be48afc887af921a",
+  "bian": "6029ece1a662f10b",
+  "report": "d2d0d90e949fd097",
+  "deep": "5a288cbb635da1f3",
+  "rules": "37abbb6f994b46f0"
+ },
+ "000110": {
+  "ben": "e99da513f3d78650",
+  "benread": "31bd86189808a9a0",
+  "hu": "d4e7e69505d56932",
+  "bian": "2acce09b3689142a",
+  "report": "75ab598fd9c653b2",
+  "deep": "8088a13b07fbfd5a",
+  "rules": "495b4341407dba71"
+ },
+ "000111": {
+  "ben": "be633e5bca4c23db",
+  "benread": "318a50adce925ce4",
+  "hu": "bd75f59c6c156961",
+  "bian": "d594db698230c9fc",
+  "report": "237b0967b67cb3aa",
+  "deep": "bd3bd471741de7ea",
+  "rules": "77c553a2adc9c809"
+ },
+ "001000": {
+  "ben": "4ccff67233ad3e01",
+  "benread": "c51e2dcfe997748c",
+  "hu": "b5e77d640e029b70",
+  "bian": "aa38f3a78b5663bc",
+  "report": "4f54b4b6d4ed731d",
+  "deep": "0a7f2dfbc7eebe39",
+  "rules": "b9a9894bfb1a848f"
+ },
+ "001001": {
+  "ben": "ec3e10e8761e81b7",
+  "benread": "39494628269cf78d",
+  "hu": "7f6b8b0ffd145bf5",
+  "bian": "e66be23b00fdf635",
+  "report": "152d10f0d6d3be3e",
+  "deep": "63dc3bbf09b7e314",
+  "rules": "abc70a92df8ae8e3"
+ },
+ "001010": {
+  "ben": "476d3470750e1400",
+  "benread": "2b8a1fa55987bc8b",
+  "hu": "6029f475f390a7b4",
+  "bian": "9ba323b18f477096",
+  "report": "4afe065d0f8c3cbe",
+  "deep": "0fa53e7055d1dac9",
+  "rules": "129596632741ca13"
+ },
+ "001011": {
+  "ben": "ffdfbfa60ee7ae9d",
+  "benread": "c975f9c7a0ae971d",
+  "hu": "acb97d1a123c1d52",
+  "bian": "72fc23a3bc5da4a8",
+  "report": "3296ab93a3f322b1",
+  "deep": "ade409217b9c6186",
+  "rules": "d5812c7c44659a93"
+ },
+ "001100": {
+  "ben": "4371731ccb4d6623",
+  "benread": "8337d362fd29e70f",
+  "hu": "49ee731de927e70c",
+  "bian": "274a0db8eea001f4",
+  "report": "e65d5c6438b32061",
+  "deep": "c06116c5aaf48318",
+  "rules": "ec08553d72eb8bce"
+ },
+ "001101": {
+  "ben": "6e0c26e68fed0df5",
+  "benread": "02dba8c2e1634664",
+  "hu": "2bef19c1b4443b4b",
+  "bian": "f8ee167b228ebed9",
+  "report": "5fe02399e9e2866c",
+  "deep": "4f4c7ae0831eba63",
+  "rules": "272bc7a5191fe1b4"
+ },
+ "001110": {
+  "ben": "89a2c7d5c94bd685",
+  "benread": "d4402406f693ac1d",
+  "hu": "efc8521e4f9a04d4",
+  "bian": "bbac2914f4f1e30b",
+  "report": "d5c2d8325099f0f5",
+  "deep": "51f5caf8ab25d9e9",
+  "rules": "33b587d621186a4d"
+ },
+ "001111": {
+  "ben": "d59ea9cd153de8f5",
+  "benread": "02310856660663a9",
+  "hu": "9510b35827a9c6a4",
+  "bian": "461c3a946f9ba736",
+  "report": "ae7a379565f3a670",
+  "deep": "2577305b4363b0ed",
+  "rules": "9c7666735ec3d77d"
+ },
+ "010000": {
+  "ben": "2a562a0d0cec5ac2",
+  "benread": "ca2d877cb02833e7",
+  "hu": "81de79f5e1290f16",
+  "bian": "f4a2c3d760b99e0e",
+  "report": "c59f6731865164f5",
+  "deep": "1f4cf8ce6058a4e5",
+  "rules": "e675eb282a84f9e1"
+ },
+ "010001": {
+  "ben": "9588abf7cd5a8adc",
+  "benread": "28e3b2f971aab420",
+  "hu": "95a939c86e138b09",
+  "bian": "2b0aa13d8f718fed",
+  "report": "92342e48f532cb4a",
+  "deep": "7dc75e8fb2d4d20a",
+  "rules": "f85ce4920892b8dd"
+ },
+ "010010": {
+  "ben": "2873bdf9668e4ae2",
+  "benread": "58eb79e5ff659ed5",
+  "hu": "028aece53a3ef690",
+  "bian": "566442fe1b161bb4",
+  "report": "69eb3d393b9f73aa",
+  "deep": "b023f63fc9a6af48",
+  "rules": "41027cff5f3446dd"
+ },
+ "010011": {
+  "ben": "6e6b0e5966a5c20d",
+  "benread": "976336aa0d96a9b3",
+  "hu": "333a2b8a2087c87a",
+  "bian": "722c6a0fa3be9711",
+  "report": "dc9884c610025750",
+  "deep": "21df3976d800d7f1",
+  "rules": "f6eb442b8420c525"
+ },
+ "010100": {
+  "ben": "7d7d6e7473e47801",
+  "benread": "56c92c48e11687cd",
+  "hu": "3d4a9881d38f4fe0",
+  "bian": "7066d0a8da422e16",
+  "report": "1624ae48f18d9434",
+  "deep": "39e4dcb0891709f9",
+  "rules": "8a227089d5e4a54f"
+ },
+ "010101": {
+  "ben": "d91ae1d5529908b8",
+  "benread": "8ff0d526bfc14562",
+  "hu": "d9d7e548c4aac987",
+  "bian": "86a67c39454ad6b9",
+  "report": "280cf53a73f3b255",
+  "deep": "d86fa86c0acf8def",
+  "rules": "14151c3cb0f05e00"
+ },
+ "010110": {
+  "ben": "5996bbb5fd35a152",
+  "benread": "3b8c167ee5d246e9",
+  "hu": "1fb78b37ba3c9c08",
+  "bian": "06ede71abb7aec6e",
+  "report": "2913dd745d99bf88",
+  "deep": "b12be614ef77a206",
+  "rules": "b7a75bf67a94940b"
+ },
+ "010111": {
+  "ben": "b90e44b17277d6b7",
+  "benread": "36d171183f864b56",
+  "hu": "420aa393a1fb3fed",
+  "bian": "7555aac19a77b2ed",
+  "report": "8a40d2d1f57d0a57",
+  "deep": "515fcbd68db08b4d",
+  "rules": "a5a806ad2ad3cc80"
+ },
+ "011000": {
+  "ben": "dc3021dd7716e678",
+  "benread": "9b73c5d0f28f98d9",
+  "hu": "b45289395160fb93",
+  "bian": "4390f28de9d14ae6",
+  "report": "cd3bf1d8692d325f",
+  "deep": "8e381eb94a6dd6f3",
+  "rules": "3b195a31a49b9628"
+ },
+ "011001": {
+  "ben": "7eb1793cb0435357",
+  "benread": "7bfcaed7c64883c2",
+  "hu": "7a35f7240a3f97c7",
+  "bian": "f9840e58c15ed433",
+  "report": "720665f63050118c",
+  "deep": "af27ef88d5aacc0b",
+  "rules": "f5d9e91041685f03"
+ },
+ "011010": {
+  "ben": "6c5ac9911e10a2b0",
+  "benread": "f227ddb17dce8a95",
+  "hu": "31854f871820e9b3",
+  "bian": "f2b9770da5098d55",
+  "report": "cce767ce7c5ea960",
+  "deep": "d990d5f84d6cd9d1",
+  "rules": "32bf3d2b91a3d4bc"
+ },
+ "011011": {
+  "ben": "2f4e51e9b112eab2",
+  "benread": "0d89ba854463785a",
+  "hu": "cd187318709d7723",
+  "bian": "fb856b7b8c2262c5",
+  "report": "00dbdbb428fc4f87",
+  "deep": "1583cae60529407a",
+  "rules": "aef82127013505de"
+ },
+ "011100": {
+  "ben": "a23a8da7676cb5e2",
+  "benread": "21bf2701f800e3ff",
+  "hu": "ec0db692945cf721",
+  "bian": "01af9fac27c013f0",
+  "report": "6683d31718f25e5f",
+  "deep": "4f7c4d831153876b",
+  "rules": "3916c6f7cf52b5d0"
+ },
+ "011101": {
+  "ben": "3bfcb82232b0cf13",
+  "benread": "bdcf724096aa3ce5",
+  "hu": "5d38af8ec20aea84",
+  "bian": "c5fa95473c1f3275",
+  "report": "3fad22dac5080be0",
+  "deep": "e7faa01ff9bedaa1",
+  "rules": "9067aec00e51e354"
+ },
+ "011110": {
+  "ben": "e70e934d0e1dd8ad",
+  "benread": "7cb21784c1295da8",
+  "hu": "daa14880edbaa031",
+  "bian": "a6eb76e166316628",
+  "report": "148184193bae7594",
+  "deep": "86938bf8ded817ae",
+  "rules": "0682df684921a3ef"
+ },
+ "011111": {
+  "ben": "73057c3fd176dd36",
+  "benread": "e123c36ca266944c",
+  "hu": "e67a7678d0a643c5",
+  "bian": "e8c496b8166fe1e9",
+  "report": "18e7c56c4860d18f",
+  "deep": "5c8227ccb64f1bff",
+  "rules": "ddbcf23b1c90c8b0"
+ }
+}
