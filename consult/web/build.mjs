@@ -19,3 +19,9 @@ fs.writeFileSync(path.join(out, "manifest.webmanifest"), JSON.stringify({
   background_color: "#f6efe0", theme_color: "#f6efe0",
 }));
 for (const f of fs.readdirSync(path.join(root, "static"))) fs.copyFileSync(path.join(root, "static", f), path.join(out, f));
+
+// 後端連同 ../core 打包成一個檔案：Vercel 的函式只帶得到這個資料夾裡的檔案
+await build({
+  entryPoints: [path.join(root, "lib", "handler.js")], outfile: path.join(root, ".build", "server.js"),
+  bundle: true, platform: "node", format: "esm", target: "node22", charset: "utf8", logLevel: "warning",
+});

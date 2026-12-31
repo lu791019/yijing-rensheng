@@ -38,4 +38,4 @@ npm test
 
 ## 部署到 Vercel
 
-專案的 Root Directory 設為 `consult/web`，並保留「Include source files outside of the Root Directory」（預設開啟，因為會用到 `../core` 與 `../muse`），再填入上面的環境變數。尚未實際部署驗證過。
+專案的 Root Directory 設為 `consult/web`，並保留「Include source files outside of the Root Directory」（預設開啟，因為會用到 `../core` 與 `../muse`），再填入上面的環境變數。`npm run build` 會把後端連同 `../core` 打包成 `.build/server.js`，因為 Vercel 的函式帶不到專案資料夾以外的檔案。
