@@ -32,9 +32,9 @@ test("正常：逐段送出，最後一行是 done；送給 AI 的是伺服器�
 });
 test("紀錄不含個案內容", async () => {
   const { logs } = await run({});
-  assert.equal(logs.length, 1);
-  assert.doesNotMatch(logs[0], /秘密|轉職|先穩住/);
-  assert.equal(JSON.parse(logs[0]).output_tokens, 20);
+  assert.deepEqual(logs.map((l) => JSON.parse(l).result), ["started", "done"]);
+  for (const l of logs) assert.doesNotMatch(l, /秘密|轉職|先穩住/);
+  assert.equal(JSON.parse(logs[1]).output_tokens, 20);
 });
 test("拒答、截斷、忙線、金鑰錯誤、中途斷線都不會被當成完成", async () => {
   const last = async (o) => (await run(o)).lines.at(-1);
@@ -48,6 +48,8 @@ test("通行碼不對、沒設定或太短：不呼叫 AI", async () => {
   for (const [gate, code, status] of [[codeGate(CODE), "錯的", 401], [codeGate(CODE), "", 401], [codeGate(undefined), CODE, 503], [codeGate("short"), "short", 503]]) {
     const r = await run({}, req({ kind: "benread", input }, code), gate);
     assert.equal(r.status, status); assert.equal(r.calls.length, 0);
+    assert.equal(r.logs.length, 1); assert.equal(JSON.parse(r.logs[0]).status, status);
+    if (code) assert.ok(!r.logs[0].includes(code)); // 紀錄不留通行碼
   }
 });
 test("不合格的內容：不呼叫 AI", async () => {

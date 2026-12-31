@@ -1,6 +1,6 @@
 // POST /api/interpret：{kind, input} → 逐行 JSON 串流
 //   {"t":"文字"}…… 最後一行是 {"done":true} 或 {"error":"代碼"}；沒有最後一行＝中途斷線
-// 提示詞在這裡組，瀏覽器只送個案狀態。紀錄只有種類、用量與時間，不含任何個案內容。
+// 提示詞在這裡組，瀏覽器只送個案狀態。紀錄只有種類、結果代碼、用量與時間，不含任何個案內容。
 import Anthropic from "@anthropic-ai/sdk";
 import { buildPrompt, OUTPUT_RULES } from "../../core/prompts.js";
 import { parseRequest, BadInput } from "./validate.js";
@@ -22,10 +22,13 @@ export function errorCode(e) {
  * client：Anthropic SDK 用戶端
  */
 export function createInterpret({ client, authorize, model, effort, log = console.log }) {
+  // 每個請求都留一筆（只有代碼），才分得出「沒送到」「被擋下」「AI 出錯」
+  const note = (o) => log(JSON.stringify({ at: "interpret", ...o }));
+  const reject = (status, code, message) => { note({ result: "rejected", status, code }); return fail(status, code, message); };
   return async function interpret(request) {
-    if (request.method !== "POST") return fail(405, "method", "只接受 POST");
+    if (request.method !== "POST") return reject(405, "method", "只接受 POST");
     const denied = await authorize(request);
-    if (denied) return fail(denied.status, denied.code, denied.message);
+    if (denied) return reject(denied.status, denied.code, denied.message);
 
     let job;
     try {
@@ -33,11 +36,12 @@ export function createInterpret({ client, authorize, model, effort, log = consol
       if (raw.length > MAX_BODY) throw new BadInput("內容太長");
       job = parseRequest(JSON.parse(raw));
     } catch (e) {
-      if (e instanceof BadInput || e instanceof SyntaxError) return fail(400, "bad_input", e instanceof BadInput ? e.message : "內容格式不正確");
+      if (e instanceof BadInput || e instanceof SyntaxError) return reject(400, "bad_input", e instanceof BadInput ? e.message : "內容格式不正確");
       throw e;
     }
 
     const started = Date.now();
+    note({ kind: job.kind, result: "started" });
     const stream = client.beta.messages.stream({
       model,
       max_tokens: 16000, // 含思考用量；解讀本身約 250～650 字
@@ -66,7 +70,7 @@ export function createInterpret({ client, authorize, model, effort, log = consol
         } catch (e) {
           end = { error: gone ? "client_gone" : errorCode(e) };
         }
-        log(JSON.stringify({ at: "interpret", kind: job.kind, result: end.error || "done", model: model_used, input_tokens: usage?.input_tokens, output_tokens: usage?.output_tokens, ms: Date.now() - started }));
+        note({ kind: job.kind, result: end.error || "done", model: model_used, input_tokens: usage?.input_tokens, output_tokens: usage?.output_tokens, ms: Date.now() - started });
         send(end);
         if (!gone) ctl.close();
       },
