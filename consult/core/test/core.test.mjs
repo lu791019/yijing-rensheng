@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { G, linesOf, changed, nuclear, pickedText, focusOf } from "../rules.js";
-import { buildPrompt, cleanOutput, KINDS } from "../prompts.js";
+import { buildPrompt, KINDS } from "../prompts.js";
+import { cleanOutput } from "../output.js";
 import { digest } from "./cases.mjs";
 
 const golden = JSON.parse(fs.readFileSync(new URL("./golden.json", import.meta.url), "utf8"));

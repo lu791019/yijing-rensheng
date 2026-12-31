@@ -117,13 +117,13 @@
 ```
 npm install
 npm run build   # 產生 dist/（Tailwind 編譯、打包、複製 92 張圖）
-npm test        # 個案資料分開保存的測試
+npm test        # 核心測試：卦象、提示詞、個案資料分開保存
 npm start       # 啟動本機測試
 ```
 
 `dist/` 已一併放在 GitHub，諮詢師下載後不需要組裝。
 
 **分工**：Muse 版由木子在 `consult/muse/` 維護；下載版的畫面、內容與提示詞以 `consult/core/` 為準，AI 接口與組裝在 `consult/standalone/`。木子改了 `legacy.ts` 後，打包時會出現提醒，需手動搬進 `consult/core/`。
-字級：木子原稿的字級在組裝時統一放大（內文 18px），字級表在 `build.mjs` 的 `typeScale`，手機的步驟列調整在 `src/type-fix.css`。
+字級：木子原稿的字級在組裝時統一放大（內文 18px），字級表在 `../core/build-app.mjs` 的 `typeScale`，手機的步驟列調整在 `../core/style/type-fix.css`。
 木子更新畫面後，在本資料夾執行 `npm run build` 重新產生 `dist/`（或請 Claude 重新組裝），再同步更新 Claude 連結。
-`build.mjs` 不再對 `legacy.ts` 做字串補丁，原本的修改已直接寫在 `consult/core/`。打包時只統一放大字級。
+組裝時不再對 `legacy.ts` 做字串補丁，原本的修改已直接寫在 `consult/core/`。打包時只統一放大字級。

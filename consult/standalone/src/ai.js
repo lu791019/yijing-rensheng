@@ -4,7 +4,8 @@
 //   2. 設定裡填了金鑰 → Claude / ChatGPT / Gemini / 通用格式 直接產生
 //   3. 用「啟動易理人生」打開（本機啟動器）→ 呼叫電腦上已登入的 AI 工具（Gemini CLI / Codex / Claude Code）
 //   4. 都沒有 → 丟出 {code:"no_ai"}，畫面說明怎麼接上 AI（不提供複製貼回）
-import { buildPrompt, cleanOutput, OUTPUT_RULES } from "../../core/prompts.js";
+import { buildPrompt, OUTPUT_RULES } from "../../core/prompts.js";
+import { cleanOutput } from "../../core/output.js";
 
 const KEY = "yjrs-ai-provider-v1";
 export const PROVIDERS = {

@@ -6,8 +6,11 @@
 |---|---|
 | `data/hexagrams.js` | 64 卦與八卦覺察句，一卦一行 |
 | `rules.js` | 天地人 → 本卦、互卦、變卦、變爻重點。純計算 |
-| `prompts.js` | 六種 AI 提示詞與輸出整理。純文字，不碰畫面 |
+| `prompts.js` | 六種 AI 提示詞。純文字，不碰畫面 |
+| `output.js` | 整理 AI 回覆（去開場白與符號） |
 | `markup.js`、`view.js` | 畫面骨架與流程。只交出「個案狀態」，不含提示詞 |
+| `app.js`、`cases.js` | 組裝畫面，加上個案切換、背景摘要、我的準備、報告段落 |
+| `build-app.mjs` | 打包成網頁，下載版與網站版各自呼叫 |
 
 `rules.js`、`prompts.js` 前端和伺服器都能用；網站版的瀏覽器端不應載入 `prompts.js`。
 

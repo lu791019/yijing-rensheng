@@ -292,7 +292,7 @@ function deepHexHTML(){const p=ben(),h=hu(p),q=bian(),hit=awPickedText();
  +(st.mv.size?'<span><b>變卦</b> '+G[q].n+' '+G[q].name+'・未來的行動方案</span>':'<span><b>變卦</b> 無變爻，處境相對安穩</span>')
  }
 function renderThread(){const t=$('deepThread');if(!t)return;
- t.innerHTML=st.deepThread.length?st.deepThread.map(x=>'<div class="msg me"><small>個案追問</small>'+esc(x.q)+'</div><div class="msg ai-msg"><small>'+esc(CFG.name)+'回應</small>'+(x.a?fmt(x.a):'<span class="st">正在陪你整理…</span>')+'</div>').join('')
+ t.innerHTML=st.deepThread.length?st.deepThread.map(x=>'<div class="msg me"><small>個案追問</small>'+esc(x.q)+'</div><div class="msg ai-msg"'+(x.a?'':' data-live="1"')+'><small>'+esc(CFG.name)+'回應</small>'+(x.a||x.p?fmt(x.a||x.p):'<span class="st">正在陪你整理…</span>')+'</div>').join('')
   :'<p class="stagehint" style="text-align:center;padding:14px 6px">個案想再問什麼，就在下面寫下來。'+esc(CFG.name)+'會帶著這一卦與前次解讀，在本卦、互卦、變卦的原則下回應。</p>';
  t.scrollTop=t.scrollHeight}
 let deepBusy=false;
@@ -300,7 +300,7 @@ async function deepSend(){if(deepBusy)return;const q=$('deepQ').value.trim();
  if(!q){$('deeerr').textContent='先把個案再問的問題寫下來，我們再沿同一卦象深入';$('deepQ').focus();return}
  $('deeerr').textContent='';st.deepQ=q;const item={q,a:''},th=st.deepThread;th.push(item);
  $('deepQ').value='';renderThread();saveState();deepBusy=true;$('deepGo').disabled=true;
- try{const r=await interpret('deep',aiInput());if(th!==st.deepThread){deepBusy=false;$('deepGo').disabled=false;return}item.a=r.text;AIC.deep=r.text}
+ try{const r=await interpret('deep',aiInput(),t=>{if(th===st.deepThread){item.p=t;renderThread()}});if(th!==st.deepThread){deepBusy=false;$('deepGo').disabled=false;return}item.a=r.text;delete item.p;AIC.deep=r.text}
  catch(e){if(th!==st.deepThread){deepBusy=false;$('deepGo').disabled=false;return}if(window.YJ_MANUAL){deepBusy=false;$('deepGo').disabled=false;st.deepThread.pop();$('deepQ').value=q;renderThread();const box=document.createElement('div');$('deepThread').appendChild(box);window.YJ_MANUAL(box,'',()=>deepSend(),e&&e.code==='no_ai'?null:e);return}item.a='解讀暫時沒寫出來，請稍後再送出一次，會沿同一卦象重新回應。'}
  deepBusy=false;$('deepGo').disabled=false;renderThread();saveState()}
 $('deepBtn').onclick=()=>{$('deepHex').innerHTML=deepHexHTML();renderPrep();renderThread();
@@ -347,14 +347,17 @@ const pending={};
 function aiSig(k){return [k,catName(),st.q,(window.YJ_BG?window.YJ_BG():''),JSON.stringify(st.sea),[...st.mv].sort().join(','),[...st.awSel].sort().join(','),CFG.name,CFG.style,CFG.custom,k==='deep'?st.deepQ+'|'+st.deepThread.length:''].join('|')}
 function aiCacheLoad(k){try{const r=JSON.parse(localStorage.getItem('yjrs-ai-v1')||'{}');const v=r[aiSig(k)];return typeof v==='string'&&v?v:null}catch(e){return null}}
 function aiCacheSave(k,t){try{const r=JSON.parse(localStorage.getItem('yjrs-ai-v1')||'{}');r[aiSig(k)]=t;const ks=Object.keys(r);while(ks.length>24)delete r[ks.shift()];localStorage.setItem('yjrs-ai-v1',JSON.stringify(r))}catch(e){}}
+/* 邊寫邊顯示：這一段正開著才畫；data-live 表示還沒寫完 */
+function paintAI(k,t){const o=$('aio-'+(k==='benread'?'ben-read':k));if(!o||!t)return;o.dataset.live='1';o.innerHTML=fmt(t)}
 function ensureAI(k,force){
  if(AIC[k]&&!force)return Promise.resolve(AIC[k]);
  if(!force){const c=aiCacheLoad(k);if(c){AIC[k]=c;return Promise.resolve(c)}}
  if(pending[k]&&!force)return pending[k];
  const sig=aiSig(k);
- const pr=(async()=>{const r=await interpret(k,aiInput());if(aiSig(k)===sig){AIC[k]=r.text;aiCacheSave(k,r.text)}return r.text})();
+ const live=t=>{if(aiSig(k)===sig)paintAI(k,t)};
+ const pr=(async()=>{const r=await interpret(k,aiInput(),live);if(aiSig(k)===sig){AIC[k]=r.text;aiCacheSave(k,r.text)}return r.text})();
  pending[k]=pr;
- pr.catch(()=>{}).finally(()=>{if(pending[k]===pr)delete pending[k]});
+ pr.catch(()=>{}).finally(()=>{const o=$('aio-'+(k==='benread'?'ben-read':k));if(o)delete o.dataset.live;if(pending[k]===pr)delete pending[k]});
  return pr}
 /* 預先生成：覺察走完就三段同時跑，進解卦時多半已寫好，不必一段等一段 */
 function prefetchAI(ks){ks.forEach(k=>{ensureAI(k).catch(()=>{})})}
