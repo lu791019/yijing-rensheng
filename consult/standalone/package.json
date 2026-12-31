@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "start": "node launcher/server.mjs"
+    "start": "node launcher/server.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

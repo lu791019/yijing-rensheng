@@ -29,7 +29,7 @@ const PATCHES = [
   // 3. 繼續追問：沒有 AI 或失敗時，在對話下方說明原因，可重新送出
   [
     "catch(e){item.a='解讀暫時沒寫出來，請稍後再送出一次，會沿同一卦象重新回應。'}",
-    "catch(e){if(window.YJ_MANUAL){deepBusy=false;$('deepGo').disabled=false;st.deepThread.pop();$('deepQ').value=q;renderThread();const box=document.createElement('div');$('deepThread').appendChild(box);window.YJ_MANUAL(box,'',()=>deepSend(),e&&e.code==='no_ai'?null:e);return}item.a='解讀暫時沒寫出來，請稍後再送出一次，會沿同一卦象重新回應。'}",
+    "catch(e){if(th!==st.deepThread){deepBusy=false;$('deepGo').disabled=false;return}if(window.YJ_MANUAL){deepBusy=false;$('deepGo').disabled=false;st.deepThread.pop();$('deepQ').value=q;renderThread();const box=document.createElement('div');$('deepThread').appendChild(box);window.YJ_MANUAL(box,'',()=>deepSend(),e&&e.code==='no_ai'?null:e);return}item.a='解讀暫時沒寫出來，請稍後再送出一次，會沿同一卦象重新回應。'}",
   ],
   // 4. AI 解讀的【諮詢師建議】標題跟著設定裡的諮詢師名稱改（例如「輝哥建議」）
   [
@@ -101,6 +101,39 @@ const PATCHES = [
     "function prepText(){",
     "window.YJ_PREP={list:()=>prepList(),save:a=>prepSave(a),render:()=>renderPrep(),cat:()=>catName()};function prepText(){",
   ],
+  // 18. 我的準備：依「個案代號＋問事分類」保存（src/cases.js），不同個案不共用
+  [
+    "function prepList(){const r=prepAll()[catName()];",
+    "function prepList(){const r=window.YJ_CASE.prep(catName());",
+  ],
+  [
+    "function prepSave(list){try{const a=prepAll();a[catName()]=list;localStorage.setItem(PREPK,JSON.stringify(a))}catch(e){}}",
+    "function prepSave(list){window.YJ_CASE.setPrep(catName(),list)}",
+  ],
+  [
+    "依這個範疇整理要準備的事，勾起來的算已準備。日後同範疇再來，這份清單會自動出現",
+    "依這位個案的這個範疇整理要準備的事，勾起來的算已準備。同一位個案（相同代號）日後同範疇再來，這份清單會自動出現",
+  ],
+  [
+    " $('prepAdd').onclick=add;",
+    " if(window.YJ_OLD_PREP)window.YJ_OLD_PREP(box);$('prepAdd').onclick=add;",
+  ],
+  // 19. 進度保存：一併記住目前是哪一位個案（代號欄打到一半還沒確認時，不會誤認）
+  ["function snapshot(){return{v:2,", "function snapshot(){return{v:2,cc:window.YJ_CASE.code(),"],
+  ["const r=readStored();if(!r)return false;", "const r=readStored();if(!r)return false;window.YJ_CASE.restored(r);"],
+  // 20. 換新議題：沒填代號的暫存資料清掉；開放「換下一位個案」清除卦象與追問、以及更正代號時還原
+  [
+    "$('newq').onclick=()=>{AIC={};",
+    "window.YJ_FLOW={snapshot,saved:()=>{st.code=$('code').value.trim();applyAskStage();saveState(true)},reset:()=>{AIC={};st.sea={};st.mv.clear();st.awSel.clear();st.deepQ='';st.deepThread=[];st.code=$('code').value.trim();$('deepQ').value='';$('readdeep').innerHTML='';st.tab='ben';drawActive=0;awIdx=0;readReached=0;reached=0;resumePage='ask';go('ask');saveState(true)},restore:s=>{const j=JSON.stringify({...s,ts:Date.now()});[localStorage,sessionStorage].forEach(x=>{try{x.setItem(SSK,j)}catch(e){}});AIC={};restoreState()}};\n$('newq').onclick=()=>{window.YJ_CASE.clearAnon();$('deepQ').value='';if(window.YJ_BG_SHOW)window.YJ_BG_SHOW();AIC={};",
+  ],
+  // 21. 追問還在等 AI 時就換了個案或議題：晚到的回應直接丟掉
+  ["const item={q,a:''};st.deepThread.push(item);", "const item={q,a:''},th=st.deepThread;th.push(item);"],
+  [
+    "try{const r=await interpret(promptFor('deep'));item.a=r.text;",
+    "try{const r=await interpret(promptFor('deep'));if(th!==st.deepThread){deepBusy=false;$('deepGo').disabled=false;return}item.a=r.text;",
+  ],
+  // 22. 操作說明同步
+  ["「我的準備」依範疇保存，日後同範疇會自動出現", "「我的準備」依個案代號與範疇保存，同一位個案日後同範疇會自動出現"],
 ];
 
 // 字級放大（視覺審視後的字級表）：木子原稿的字級偏小，打包時統一換算，不改原始碼。TYPE=0 可組裝原字級做對照

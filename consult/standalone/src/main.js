@@ -2,6 +2,7 @@
 // 只換掉 AI 來源，並在設定與操作說明加上「搭配你自己的 AI」。
 import { MARKUP, initLegacy } from "../../muse/client/src/legacy.ts";
 import { interpret, loadAI, saveAI, PROVIDERS, detectLocal, LAN_URLS } from "./ai.js";
+import { createCases } from "./cases.js";
 import { ASSET_NAMES } from "./asset-names.js";
 import { BAGUA_RING } from "./bagua-ring.js";
 
@@ -133,14 +134,29 @@ function patchHelp() {
     "<li>不用時在右下角圖示按右鍵 →「退出」。退出後網頁上的插畫卡與解讀就無法載入，下次再雙擊「啟動易理人生」即可。Mac 則是關閉終端機視窗。</li></ol>" +
     "<h3>手機、平板</h3><ul><li>同一個 Wi-Fi：電腦雙擊「啟動易理人生-手機平板連線」，電腦會跳出小視窗顯示網址（含 6 位數配對碼，第一個已複製），在手機瀏覽器輸入；之後可在右下角圖示按右鍵 →「手機平板連線網址…」再看一次。</li>" +
     "<li>外出：用 Claude App 開 Claude 連結（免費帳號可），或在「⚙ 設定」填 AI 金鑰。</li></ul>" +
-    "<h3>背景摘要與我的準備</h3><ul><li><b>背景摘要（選填）</b>：寫主述時，下方可以補充身體限制、家庭與接送、工作經歷等，AI 會一起參考，讓建議更貼近個案；不會印在報告上。</li>" +
-    "<li><b>加入我的準備</b>：變卦的「具體行動建議方案」、追問的「第一步」「接下來的準備」，每一項後面都有「＋ 加入我的準備」。加入後依問事分類保存，下次同分類再來會自動出現，追問時 AI 也會參考已準備與未準備。</li></ul>" +
+    "<h3>背景摘要與我的準備</h3><ul><li><b>背景摘要（選填）</b>：寫主述時，下方可以補充身體限制、家庭與接送、工作經歷等，AI 會一起參考，讓建議更貼近個案；不會印在報告上。依個案代號分開保存。</li>" +
+    "<li><b>加入我的準備</b>：變卦的「具體行動建議方案」、追問的「第一步」「接下來的準備」，每一項後面都有「＋ 加入我的準備」。加入後依個案代號與問事分類保存，同一位個案下次同分類再來會自動出現，追問時 AI 也會參考已準備與未準備。</li></ul>" +
     "<h3>移除</h3><ul><li>AI 工具：雙擊「移除AI工具」。易理人生本身沒有安裝任何東西，刪除資料夾即可。</li></ul>";
 }
 
 /* ---------- 背景摘要（選填）：只給 AI 參考，不印在報告上 ---------- */
-const BGK = "yjrs-bg-v1";
-window.YJ_BG = () => { try { return (localStorage.getItem(BGK) || "").trim(); } catch (e) { return ""; } };
+const CASE = (window.YJ_CASE = createCases({ getItem: (k) => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v), removeItem: (k) => localStorage.removeItem(k) }));
+window.YJ_BG = () => CASE.bg().trim();
+const button = (text, onclick) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost sm"; b.textContent = text; b.onclick = onclick; return b; };
+// 舊版（沒有分個案）留下的資料：由諮詢師決定帶入目前個案，或刪掉
+function oldDataRow(text, take, drop) {
+  const d = document.createElement("div");
+  d.className = "yj-old";
+  const s = document.createElement("span"); s.textContent = text;
+  d.append(s, button("帶入這位個案", take), button("刪掉", drop));
+  return d;
+}
+window.YJ_OLD_PREP = (box) => {
+  const P = window.YJ_PREP, cat = P.cat(), old = CASE.oldPrep(cat);
+  if (!old.length) return;
+  const done = () => { CASE.dropOldPrep(cat); P.render(); };
+  box.appendChild(oldDataRow("舊版留下 " + old.length + " 項準備（" + old.map((x) => x.t).join("、") + "），當時沒有分個案。", () => { P.save(CASE.merge(P.list(), old)); done(); }, done));
+};
 function injectBackground() {
   const q = document.getElementById("q");
   if (!q || document.getElementById("yjBg")) return;
@@ -148,12 +164,57 @@ function injectBackground() {
   box.className = "yj-bg";
   box.innerHTML = '<label class="f" for="yjBg">背景摘要（選填）</label>' +
     '<p class="stagehint" style="margin:0 0 6px">例如：身體限制、家庭與接送、過去工作經歷、已經試過的事。只給 AI 參考，讓建議更貼近個案，不會印在報告上。</p>' +
-    '<textarea class="t" id="yjBg" placeholder="例如：47 歲，車禍後不能久坐久站；做過診所櫃檯、幼兒助教；會手繪，正在學 AI 繪圖"></textarea>';
+    '<textarea class="t" id="yjBg" placeholder="例如：47 歲，車禍後不能久坐久站；做過診所櫃檯、幼兒助教；會手繪，正在學 AI 繪圖"></textarea><div id="yjOldBg"></div>';
   const anchor = q.parentElement.querySelector("details.fold") || q;
   anchor.insertAdjacentElement("afterend", box);
   const t = document.getElementById("yjBg");
-  t.value = window.YJ_BG();
-  t.addEventListener("input", () => { try { localStorage.setItem(BGK, t.value); } catch (e) {} });
+  t.addEventListener("input", () => CASE.setBg(t.value));
+  window.YJ_BG_SHOW = () => {
+    t.value = CASE.bg();
+    const o = document.getElementById("yjOldBg"), old = CASE.oldBg();
+    o.replaceChildren();
+    if (!old) return;
+    const done = () => { CASE.dropOldBg(); window.YJ_BG_SHOW(); };
+    o.appendChild(oldDataRow("舊版留下的背景摘要，當時沒有分個案：「" + (old.length > 60 ? old.slice(0, 60) + "…" : old) + "」", () => { CASE.setBg(t.value.trim() ? t.value + "\n" + old : old); done(); }, done));
+  };
+  window.YJ_BG_SHOW();
+}
+
+/* ---------- 個案代號：放到最前面；換代號＝換一位個案 ---------- */
+function injectCase() {
+  const code = document.getElementById("code"), picked = document.getElementById("askPicked"), newq = document.getElementById("newq");
+  if (!code || !picked || !newq || document.getElementById("yjCaseNote")) return;
+  const label = code.previousElementSibling;
+  const row = document.createElement("div"); row.className = "yj-case";
+  const note = document.createElement("div"); note.id = "yjCaseNote"; note.setAttribute("role", "status");
+  const hint = document.createElement("p"); hint.className = "stagehint";
+  hint.textContent = "背景摘要和「我的準備」會依代號分開保存。沒填代號時只用在這一次，換議題或換個案就會清掉。";
+  const next = () => {
+    CASE.setCode(""); CASE.clearAnon(); code.value = ""; note.replaceChildren();
+    newq.onclick();
+  };
+  row.append(code, button("換下一位個案", next));
+  picked.after(label, row, hint, note);
+  const end = button("換下一位個案", next); end.className = "btn ghost"; end.style.flex = "1"; end.id = "nextCase";
+  newq.after(end);
+  const commit = () => {
+    const from = CASE.code(), before = window.YJ_FLOW.snapshot(), r = CASE.setCode(code.value);
+    if (r === "same") { if (from !== CASE.code()) window.YJ_FLOW.saved(); return; }
+    note.replaceChildren();
+    if (r === "switched") {
+      window.YJ_FLOW.reset();
+      const s = document.createElement("span");
+      s.textContent = "已從「" + from + "」換成" + (CASE.code() ? "「" + CASE.code() + "」" : "未填代號") + "，前一位的卦象、追問、背景和準備不會帶過來。主述還留在下面，請確認是不是這位個案的。";
+      note.append(s, button("只是更正代號，還原", () => {
+        CASE.rename(from); note.replaceChildren();
+        window.YJ_FLOW.restore({ ...before, code: CASE.code(), cc: CASE.code(), q: document.getElementById("q").value });
+        window.YJ_BG_SHOW();
+      }));
+    } else window.YJ_FLOW.saved();
+    window.YJ_BG_SHOW();
+  };
+  code.addEventListener("change", commit);
+  commit(); // 上次代號改到一半就關掉頁面時，補做一次
 }
 
 /* ---------- 加入我的準備：行動方案、第一步、接下來的準備，每一項都可以加入 ---------- */
@@ -210,6 +271,7 @@ injectSettings();
 patchHelp();
 coverBagua();
 injectBackground();
+injectCase();
 watchPrep();
 openWarn();
 watchGone();
